@@ -131,6 +131,12 @@ ralph run "Implement feature X"
 - `config/` — Example OpenCode and opencode-mem configs.
 - `.env.example` — Backend API keys (OpenRouter, etc.). Copy to `.env` and set `OPENROUTER_API_KEY`.
 
+## License
+
+This repository is licensed under the [MIT License](LICENSE).
+
+Used projects and their licenses: [OpenCode](https://open-code.ai/docs/en), [Oh-My-OpenCode](https://ohmyopencode.com/) (see project license), [opencode-mem](https://github.com/tickernelz/opencode-mem) (MIT), [OpenViking](https://github.com/volcengine/OpenViking) (Apache 2.0), [LangGraph](https://docs.langchain.com/langgraph-platform/deploy-standalone-server), [Ralph](https://github.com/wiggumdev/ralph) / [Ralphy](https://github.com/wltechblog/ralphy). This repo only contains configuration, deployment, and glue scripts; use and distribution of those projects are governed by their respective licenses.
+
 ## References
 
 - [OpenCode](https://open-code.ai/docs/en) · [Oh-My-OpenCode](https://ohmyopencode.com/) · [opencode-mem](https://github.com/tickernelz/opencode-mem)
