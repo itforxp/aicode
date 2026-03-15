@@ -1,0 +1,54 @@
+# LangGraph standalone server (optional). Deploy after Redis and Postgres are running.
+# Build your graph with `langgraph build` and push image, or use a placeholder image.
+# See: https://docs.langchain.com/langgraph-platform/deploy-standalone-server
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: langgraph-server
+  namespace: aicode
+  labels:
+    app: langgraph-server
+spec:
+  replicas: 1
+  selector:
+    matchLabels:
+      app: langgraph-server
+  template:
+    metadata:
+      labels:
+        app: langgraph-server
+    spec:
+      containers:
+        - name: langgraph-server
+          image: langchain/langgraph-server:latest
+          imagePullPolicy: IfNotPresent
+          ports:
+            - containerPort: 8123
+              name: http
+          env:
+            - name: DATABASE_URI
+              value: "postgresql://langgraph:langgraph-change-me@postgres.aicode.svc.cluster.local:5432/langgraph"
+            - name: REDIS_URI
+              value: "redis://redis.aicode.svc.cluster.local:6379/0"
+          resources:
+            requests:
+              memory: "512Mi"
+              cpu: "250m"
+            limits:
+              memory: "1Gi"
+              cpu: "1000m"
+---
+apiVersion: v1
+kind: Service
+metadata:
+  name: langgraph-server
+  namespace: aicode
+  labels:
+    app: langgraph-server
+spec:
+  ports:
+    - port: 8123
+      targetPort: 8123
+      name: http
+  selector:
+    app: langgraph-server

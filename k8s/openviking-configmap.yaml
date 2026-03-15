@@ -1,0 +1,42 @@
+# OpenViking config. Replace api_key placeholders and adjust embedding/vlm to your providers.
+# You can use env vars in real deployments: memoryApiKey from Secret, etc.
+apiVersion: v1
+kind: ConfigMap
+metadata:
+  name: openviking-config
+  namespace: aicode
+  labels:
+    app: openviking
+data:
+  ov.conf: |
+    {
+      "server": {
+        "host": "0.0.0.0",
+        "port": 1933,
+        "root_api_key": "change-me-in-production"
+      },
+      "storage": {
+        "workspace": "/app/data"
+      },
+      "log": {
+        "level": "INFO",
+        "output": "stdout"
+      },
+      "embedding": {
+        "dense": {
+          "api_base": "https://openrouter.ai/api/v1",
+          "api_key": "",
+          "provider": "openai",
+          "dimension": 3072,
+          "model": "openai/text-embedding-3-small"
+        },
+        "max_concurrent": 10
+      },
+      "vlm": {
+        "api_base": "https://openrouter.ai/api/v1",
+        "api_key": "",
+        "provider": "openai",
+        "model": "openai/gpt-4o-mini",
+        "max_concurrent": 10
+      }
+    }

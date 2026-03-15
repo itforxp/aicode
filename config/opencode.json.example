@@ -1,0 +1,10 @@
+{
+  "plugin": ["oh-my-opencode", "opencode-mem"],
+  "mcp": {
+    "openviking": {
+      "type": "remote",
+      "url": "http://localhost:1933/mcp",
+      "enabled": true
+    }
+  }
+}

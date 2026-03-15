@@ -1,0 +1,18 @@
+{
+  "storagePath": "~/.opencode-mem/data",
+  "embeddingModel": "Xenova/nomic-embed-text-v1",
+  "webServerEnabled": true,
+  "webServerPort": 4747,
+  "autoCaptureEnabled": true,
+  "memoryProvider": "openai-chat",
+  "memoryModel": "gpt-4o-mini",
+  "memoryApiUrl": "https://api.openai.com/v1",
+  "memoryApiKey": "env://OPENAI_API_KEY",
+  "memoryTemperature": 0.3,
+  "compaction": { "enabled": true, "memoryLimit": 10 },
+  "chatMessage": {
+    "enabled": true,
+    "maxMemories": 3,
+    "injectOn": "first"
+  }
+}

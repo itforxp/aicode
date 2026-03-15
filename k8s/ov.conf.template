@@ -1,0 +1,31 @@
+{
+  "server": {
+    "host": "0.0.0.0",
+    "port": 1933,
+    "root_api_key": "change-me-in-production"
+  },
+  "storage": {
+    "workspace": "/app/data"
+  },
+  "log": {
+    "level": "INFO",
+    "output": "stdout"
+  },
+  "embedding": {
+    "dense": {
+      "api_base": "https://openrouter.ai/api/v1",
+      "api_key": "OPENROUTER_API_KEY_PLACEHOLDER",
+      "provider": "openai",
+      "dimension": 3072,
+      "model": "openai/text-embedding-3-small"
+    },
+    "max_concurrent": 10
+  },
+  "vlm": {
+    "api_base": "https://openrouter.ai/api/v1",
+    "api_key": "OPENROUTER_API_KEY_PLACEHOLDER",
+    "provider": "openai",
+    "model": "openai/gpt-4o-mini",
+    "max_concurrent": 10
+  }
+}

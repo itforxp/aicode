@@ -1,0 +1,100 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: openviking
+  namespace: aicode
+  labels:
+    app: openviking
+spec:
+  replicas: 1
+  selector:
+    matchLabels:
+      app: openviking
+  template:
+    metadata:
+      labels:
+        app: openviking
+    spec:
+      containers:
+        - name: openviking
+          # Community image; official install is: pip install openviking && openviking-server
+          image: zhangyq/openviking:latest
+          imagePullPolicy: IfNotPresent
+          ports:
+            - containerPort: 1933
+              name: http
+          env:
+            - name: OPENVIKING_CONFIG_FILE
+              value: /app/ov.conf
+            - name: API_HOST
+              value: "0.0.0.0"
+            - name: API_PORT
+              value: "1933"
+            - name: OPENROUTER_API_KEY
+              valueFrom:
+                secretKeyRef:
+                  name: openviking-secrets
+                  key: OPENROUTER_API_KEY
+            # OpenViking may read OpenAI-compatible key from env
+            - name: OPENAI_API_KEY
+              valueFrom:
+                secretKeyRef:
+                  name: openviking-secrets
+                  key: OPENROUTER_API_KEY
+          volumeMounts:
+            - name: config
+              mountPath: /app/ov.conf
+              subPath: ov.conf
+            - name: data
+              mountPath: /app/data
+          livenessProbe:
+            httpGet:
+              path: /health
+              port: 1933
+            initialDelaySeconds: 30
+            periodSeconds: 10
+          readinessProbe:
+            httpGet:
+              path: /health
+              port: 1933
+            initialDelaySeconds: 10
+            periodSeconds: 5
+      volumes:
+        - name: config
+          secret:
+            secretName: openviking-config
+            items:
+              - key: ov.conf
+                path: ov.conf
+        - name: data
+          persistentVolumeClaim:
+            claimName: openviking-data
+---
+apiVersion: v1
+kind: Service
+metadata:
+  name: openviking
+  namespace: aicode
+  labels:
+    app: openviking
+spec:
+  ports:
+    - port: 1933
+      targetPort: 1933
+      name: http
+  selector:
+    app: openviking
+---
+apiVersion: v1
+kind: PersistentVolumeClaim
+metadata:
+  name: openviking-data
+  namespace: aicode
+  labels:
+    app: openviking
+spec:
+  accessModes:
+    - ReadWriteOnce
+  resources:
+    requests:
+      storage: 10Gi

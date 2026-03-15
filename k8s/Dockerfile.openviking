@@ -1,0 +1,6 @@
+# Alternative: build OpenViking from official PyPI (use if zhangyq/openviking is unavailable)
+FROM python:3.11-slim
+RUN pip install --no-cache-dir openviking
+EXPOSE 1933
+ENV OPENVIKING_CONFIG_FILE=/app/ov.conf
+ENTRYPOINT ["openviking-server"]

@@ -1,0 +1,12 @@
+apiVersion: kustomize.config.k8s.io/v1beta1
+kind: Kustomization
+namespace: aicode
+resources:
+  - namespace.yaml
+  # openviking-config comes from scripts/deploy-all.sh (secret with API key from .env)
+  - openviking-deployment.yaml
+  - redis.yaml
+  - postgres.yaml
+  - ingress.yaml
+  # Uncomment when you have a LangGraph image and need agent server:
+  # - langgraph-server.yaml

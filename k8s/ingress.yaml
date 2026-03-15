@@ -1,0 +1,59 @@
+# Traefik: allow 162.19.136.91 to access aicode web UIs.
+# Host 162-19-136-91.nip.io resolves to 162.19.136.91 (big_test_vps). Change host if your VPS has a different IP.
+apiVersion: traefik.io/v1alpha1
+kind: Middleware
+metadata:
+  name: aicode-ipallowlist
+  namespace: aicode
+  labels:
+    app: aicode
+spec:
+  ipAllowList:
+    sourceRange:
+      - 162.19.136.91/32
+---
+apiVersion: networking.k8s.io/v1
+kind: Ingress
+metadata:
+  name: aicode-openviking
+  namespace: aicode
+  labels:
+    app: aicode
+  annotations:
+    traefik.ingress.kubernetes.io/router.middlewares: aicode/aicode-ipallowlist@kubernetescrd
+spec:
+  ingressClassName: traefik
+  rules:
+    - host: 162-19-136-91.nip.io
+      http:
+        paths:
+          - path: /
+            pathType: Prefix
+            backend:
+              service:
+                name: openviking
+                port:
+                  number: 1933
+---
+# Optional: expose openviking on a path under a shared host (uncomment and set host if needed)
+# ---
+# apiVersion: networking.k8s.io/v1
+# kind: Ingress
+# metadata:
+#   name: aicode-openviking-path
+#   namespace: aicode
+#   annotations:
+#     traefik.ingress.kubernetes.io/router.middlewares: aicode/aicode-ipallowlist@kubernetescrd
+# spec:
+#   ingressClassName: traefik
+#   rules:
+#     - host: your-shared-host.nip.io
+#       http:
+#         paths:
+#           - path: /openviking
+#             pathType: Prefix
+#             backend:
+#               service:
+#                 name: openviking
+#                 port:
+#                   number: 1933
